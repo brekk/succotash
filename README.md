@@ -1,3 +1,3 @@
-# nebuchadnezzar
+# Succotash
 
 Madlib x Matrices
