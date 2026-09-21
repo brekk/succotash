@@ -1,15 +1,28 @@
 import type { Either } from "Either"
 import type { Maybe } from "Maybe"
-import type { Random } from "Random"
 
-import { Left, Right } from "Either"
+// import type { Random } from "Random"
+
+import {
+  Left,
+  Right,
+} from "Either"
 import { always, equals } from "Function"
 import List from "List"
-import { abs, multiply } from "Math"
-import { Just, Nothing, fromMaybe } from "Maybe"
-import { float } from "Random"
+// import { abs, multiply } from "Math"
+import {
+  Just,
+  Nothing,
+  fromMaybe,
+} from "Maybe"
 
-import { aim2, aim3, aim4 } from "@/Aim"
+// import { float } from "Random"
+
+import {
+  aim2,
+  aim3,
+  aim4,
+} from "@/Aim"
 
 
 
@@ -19,17 +32,12 @@ export type MatrixError
   | MustHaveSize(Integer)
   | InvalidCell(Integer, Integer)
   | GeneralError
-
 export alias Matrix a = List (List a)
-
 create :: Integer -> Integer -> a -> Matrix a
 export create = (_rows, _cols, fill) => List.repeatWith(
   (_) => List.repeatWith(always(fill), _cols),
   _rows,
 )
-
-
-
 isSquare :: Matrix a -> Boolean
 export isSquare = (matrix) => {
   x = List.length(matrix)
@@ -41,17 +49,14 @@ export isSquare = (matrix) => {
     matrix,
   )
 }
-
 rows :: Matrix a -> Integer
 export rows = List.length
-
 columns :: Matrix a -> Integer
 export columns = (m) => pipe(
   List.nth(0),
   map(List.length),
   fromMaybe(0),
 )(m)
-
 // isRectangular :: Matrix a -> Boolean
 // export isRectangular = (matrix) => rows(matrix) != columns(matrix)
 
@@ -60,7 +65,6 @@ export getCell = (rowIndex, index, matrix) => pipe(
   List.nth(rowIndex),
   chain(List.nth(index)),
 )(matrix)
-
 setCell :: Integer -> Integer -> a -> Matrix a -> Matrix a
 export setCell = (rowIndex, index, f, matrix) => List.mapWithIndex(
   (row, x) => List.mapWithIndex(
@@ -73,7 +77,6 @@ export setCell = (rowIndex, index, f, matrix) => List.mapWithIndex(
   ),
   matrix,
 )
-
 sameDimensions :: Matrix a -> Matrix a -> Boolean
 export sameDimensions = (a, b) => {
   ax = rows(a)
@@ -82,10 +85,8 @@ export sameDimensions = (a, b) => {
   by = columns(b)
   return ax == bx && ay == by
 }
-
 multiMap :: (a -> b) -> Matrix a -> Matrix b
 export multiMap = (fn, matrix) => map(map(fn), matrix)
-
 combine :: (a -> a -> a) -> Matrix a -> Matrix a -> Either MatrixError (Matrix a)
 export combine = (fn, matrixA, matrixB) => if (!sameDimensions(matrixA, matrixB)) {
   Left(DimensionsNotEqual)
@@ -104,13 +105,10 @@ export combine = (fn, matrixA, matrixB) => if (!sameDimensions(matrixA, matrixB)
     ),
   )
 }
-
 add :: Number a => Matrix a -> Matrix a -> Either MatrixError (Matrix a)
 export add = combine((a, b) => a + b)
-
 subtract :: Number a => Matrix a -> Matrix a -> Either MatrixError (Matrix a)
 export subtract = combine((a, b) => a - b)
-
 transposeWithDefault :: a -> Matrix a -> Matrix a
 export transposeWithDefault = (def, matrix) => {
   r = rows(matrix)
@@ -126,8 +124,6 @@ export transposeWithDefault = (def, matrix) => {
     c,
   )
 }
-
-
 determinantN1 :: Number a => Matrix a -> Either MatrixError a
 export determinantN1 = (matrix) => if (!isSquare(matrix)) {
   Left(MustBeSquare)
@@ -145,7 +141,6 @@ export determinantN1 = (matrix) => if (!isSquare(matrix)) {
     },
   )(matrix)
 }
-
 determinantN2 :: Number a => Matrix a -> Either MatrixError a
 export determinantN2 = (matrix) => if (!isSquare(matrix)) {
   Left(MustBeSquare)
