@@ -1,0 +1,78 @@
+{
+  "buildHash": "5271afa1e62c0a13332fa2515f7cf164",
+  "jsApi": {
+    "apiInstances": [],
+    "apiAliases": {
+      "Matrix a": "(List (List a))"
+    },
+    "apiInterfaces": {},
+    "apiNames": {
+      "src/Aim.mad#aim5": "Number a => (a -> a -> a -> a -> a -> a) -> Maybe a -> Maybe a -> Maybe a -> Maybe a -> Maybe a -> Maybe a",
+      "combine": "(a -> a -> a) -> List (List a) -> List (List a) -> Either MatrixError (List (List a))",
+      "setCell": "Integer -> Integer -> a -> List (List a) -> List (List a)",
+      "create": "Integer -> Integer -> a -> List (List a)",
+      "src/Aim.mad#aim2": "Number a => (a -> a -> a) -> Maybe a -> Maybe a -> Maybe a",
+      "determinantN1": "Number a => List (List a) -> Either MatrixError a",
+      "sameDimensions": "List (List a) -> List (List a) -> Boolean",
+      "columns": "List (List a) -> Integer",
+      "rows": "List (List a) -> Integer",
+      "getCell": "Integer -> Integer -> List (List a) -> Maybe a",
+      "isSquare": "List (List a) -> Boolean",
+      "subtract": "Number a => List (List a) -> List (List a) -> Either MatrixError (List (List a))",
+      "src/Aim.mad#aim1": "Number a => (a -> a -> a) -> a -> Maybe a -> Maybe a",
+      "multiMap": "(a -> b) -> List (List a) -> List (List b)",
+      "transposeWithDefault": "a -> List (List a) -> List (List a)",
+      "src/Aim.mad#aim3": "Number a => (a -> a -> a -> a) -> Maybe a -> Maybe a -> Maybe a -> Maybe a",
+      "src/Aim.mad#aim4": "Number a => (a -> a -> a -> a -> a) -> Maybe a -> Maybe a -> Maybe a -> Maybe a -> Maybe a",
+      "determinantN2": "Number a => List (List a) -> Either MatrixError a",
+      "add": "Number a => List (List a) -> List (List a) -> Either MatrixError (List (List a))"
+    },
+    "apiTypes": {
+      "MatrixError": [
+        "DimensionsNotEqual",
+        "MustBeSquare",
+        "MustHaveSize Integer",
+        "InvalidCell Integer Integer",
+        "GeneralError"
+      ]
+    }
+  },
+  "llvmApi": {
+    "apiInstances": [],
+    "apiAliases": {
+      "Matrix a": "(List (List a))"
+    },
+    "apiInterfaces": {},
+    "apiNames": {
+      "src/Aim.mad#aim5": "Number a => (a -> a -> a -> a -> a -> a) -> Maybe a -> Maybe a -> Maybe a -> Maybe a -> Maybe a -> Maybe a",
+      "combine": "(a -> a -> a) -> List (List a) -> List (List a) -> Either MatrixError (List (List a))",
+      "setCell": "Integer -> Integer -> a -> List (List a) -> List (List a)",
+      "create": "Integer -> Integer -> a -> List (List a)",
+      "src/Aim.mad#aim2": "Number a => (a -> a -> a) -> Maybe a -> Maybe a -> Maybe a",
+      "determinantN1": "Number a => List (List a) -> Either MatrixError a",
+      "sameDimensions": "List (List a) -> List (List a) -> Boolean",
+      "columns": "List (List a) -> Integer",
+      "rows": "List (List a) -> Integer",
+      "getCell": "Integer -> Integer -> List (List a) -> Maybe a",
+      "isSquare": "List (List a) -> Boolean",
+      "subtract": "Number a => List (List a) -> List (List a) -> Either MatrixError (List (List a))",
+      "src/Aim.mad#aim1": "Number a => (a -> a -> a) -> a -> Maybe a -> Maybe a",
+      "multiMap": "(a -> b) -> List (List a) -> List (List b)",
+      "transposeWithDefault": "a -> List (List a) -> List (List a)",
+      "src/Aim.mad#aim3": "Number a => (a -> a -> a -> a) -> Maybe a -> Maybe a -> Maybe a -> Maybe a",
+      "src/Aim.mad#aim4": "Number a => (a -> a -> a -> a -> a) -> Maybe a -> Maybe a -> Maybe a -> Maybe a -> Maybe a",
+      "determinantN2": "Number a => List (List a) -> Either MatrixError a",
+      "add": "Number a => List (List a) -> List (List a) -> Either MatrixError (List (List a))"
+    },
+    "apiTypes": {
+      "MatrixError": [
+        "DimensionsNotEqual",
+        "MustBeSquare",
+        "MustHaveSize Integer",
+        "InvalidCell Integer Integer",
+        "GeneralError"
+      ]
+    }
+  },
+  "versionHash": "25e64aa754c310d45c1e084d574c1bb0"
+}
