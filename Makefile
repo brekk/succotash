@@ -2,7 +2,7 @@ BUILD_DIR := ./build
 EXEC := craving
 
 README.md: madlib.json
-	pilcrow -i README.md --repo brekk/pilcrow --auto
+	pilcrow -i README.md --repo brekk/succotash --auto
 
 version.lock:
 	madlib install
